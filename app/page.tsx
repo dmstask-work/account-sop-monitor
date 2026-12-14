@@ -6,46 +6,22 @@ import Header from "@/components/Header";
 import TopStats from "@/components/TopStats";
 import SalesCards from "@/components/SalesCards";
 import RevenueTables from "@/components/RevenueTables";
-import TargetModal from "@/components/TargetModal";
+import FilterModal from "@/components/FilterModal";
 import Footer from "@/components/Footer";
 import { SAMPLE_ROWS } from "@/lib/sampleData";
 import { fetchSheetData } from "@/lib/parse";
 import { computeMetrics } from "@/lib/metrics";
+import {
+  DEFAULT_GLOBAL_TARGET,
+  DEFAULT_SALES_TARGETS,
+  SHEET_URL,
+  currentMonthToDate,
+  loadStoredDateRange,
+  loadStoredTargets,
+  saveStoredDateRange,
+  saveStoredTargets,
+} from "@/lib/dashboardConfig";
 import type { DateRange, SalesRow } from "@/lib/types";
-
-const SHEET_URL = process.env.NEXT_PUBLIC_SHEET_CSV_URL;
-
-const TARGET_STORAGE_KEY = "sop-dashboard-target";
-const SALES_TARGETS_KEY = "sop-dashboard-sales-targets";
-
-const DEFAULT_GLOBAL_TARGET = 320000000;
-
-const DEFAULT_SALES_TARGETS: Record<string, number> = {
-  "MS DHEA": 60000000,
-  GDC: 50000000,
-  "MS NUR": 25000000,
-  "MS KEKE": 25000000,
-  "MS AYU": 35000000,
-  "MS SHINTA": 35000000,
-  "MS ARINA": 35000000,
-  "MS YUYUN": 35000000,
-  "MS PRILLY": 0,
-  B2B: 0,
-};
-
-/** Format a Date as YYYY-MM-DD. */
-function fmtDate(d: Date): string {
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(
-    d.getDate()
-  ).padStart(2, "0")}`;
-}
-
-/** Build a month-to-date range: 1st of current month → today. */
-function currentMonthToDate(): DateRange {
-  const today = new Date();
-  const start = new Date(today.getFullYear(), today.getMonth(), 1);
-  return { start: fmtDate(start), end: fmtDate(today) };
-}
 
 export default function DashboardPage() {
   const [rows, setRows] = useState<SalesRow[]>(SAMPLE_ROWS);
@@ -56,21 +32,20 @@ export default function DashboardPage() {
   const [target, setTarget] = useState<number>(DEFAULT_GLOBAL_TARGET);
   const [salesTargets, setSalesTargets] =
     useState<Record<string, number>>(DEFAULT_SALES_TARGETS);
-  const [modalOpen, setModalOpen] = useState(false);
+  const [filterOpen, setFilterOpen] = useState(false);
   const [isCapturing, setIsCapturing] = useState(false);
+  const [copied, setCopied] = useState(false);
   const dashboardRef = useRef<HTMLDivElement>(null);
 
-  // Load targets from localStorage (fall back to defaults if empty)
+  // Load persisted targets & dateRange from localStorage
   useEffect(() => {
-    try {
-      const t = localStorage.getItem(TARGET_STORAGE_KEY);
-      if (t !== null) setTarget(Number(t) || 0);
-      else setTarget(DEFAULT_GLOBAL_TARGET);
-      const st = localStorage.getItem(SALES_TARGETS_KEY);
-      if (st !== null) setSalesTargets(JSON.parse(st));
-      else setSalesTargets(DEFAULT_SALES_TARGETS);
-    } catch {
-      // ignore
+    const stored = loadStoredTargets();
+    setTarget(stored.target);
+    setSalesTargets(stored.salesTargets);
+
+    const storedRange = loadStoredDateRange();
+    if (storedRange !== undefined) {
+      setDateRange(storedRange);
     }
   }, []);
 
@@ -97,17 +72,26 @@ export default function DashboardPage() {
     [metrics.salespersons]
   );
 
-  const handleSaveTargets = useCallback(
-    (global: number, per: Record<string, number>) => {
-      setTarget(global);
-      setSalesTargets(per);
-      try {
-        localStorage.setItem(TARGET_STORAGE_KEY, String(global));
-        localStorage.setItem(SALES_TARGETS_KEY, JSON.stringify(per));
-      } catch {
-        // ignore
+  const handleApplyFilter = useCallback(
+    ({
+      dateRange: nextRange,
+      globalTarget,
+      salesTargets: nextSalesTargets,
+    }: {
+      dateRange: DateRange | null;
+      globalTarget: number;
+      salesTargets?: Record<string, number>;
+    }) => {
+      setDateRange(nextRange);
+      setTarget(globalTarget);
+      saveStoredDateRange(nextRange);
+      if (nextSalesTargets) {
+        setSalesTargets(nextSalesTargets);
+        saveStoredTargets(globalTarget, nextSalesTargets);
+      } else {
+        saveStoredTargets(globalTarget);
       }
-      setModalOpen(false);
+      setFilterOpen(false);
     },
     []
   );
@@ -115,6 +99,7 @@ export default function DashboardPage() {
   const handleCapture = useCallback(async () => {
     if (!dashboardRef.current) return;
     setIsCapturing(true);
+    setCopied(false);
     document.body.classList.add("is-exporting");
     try {
       const blob = await toBlob(dashboardRef.current, {
@@ -124,13 +109,13 @@ export default function DashboardPage() {
       });
       if (!blob) throw new Error("Failed to render image");
 
-      // Copy the image to the clipboard
       await navigator.clipboard.write([
         new ClipboardItem({ "image/png": blob }),
       ]);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error("Copy failed:", err);
-      // Fallback: download the image so the user still gets it
       try {
         const dataUrl = await toBlob(dashboardRef.current, {
           pixelRatio: 3,
@@ -158,11 +143,15 @@ export default function DashboardPage() {
   return (
     <div className="page" ref={dashboardRef}>
       <Header
+        title="Sales Performance Report"
+        subtitle="PT Bhakti Manusia Indonesia"
         dateRange={dateRange}
-        onDateRangeChange={setDateRange}
-        onAddTarget={() => setModalOpen(true)}
+        navHref="/report-bmi"
+        navLabel="Report BMI"
+        onOpenFilter={() => setFilterOpen(true)}
         onCapture={handleCapture}
         isCapturing={isCapturing}
+        copied={copied}
       />
 
       <main className="container main">
@@ -198,13 +187,15 @@ export default function DashboardPage() {
 
       <Footer lastUpdated={metrics.lastUpdated} />
 
-      <TargetModal
-        open={modalOpen}
+      <FilterModal
+        open={filterOpen}
+        dateRange={dateRange}
         globalTarget={target}
         salesTargets={salesTargets}
         salesNames={salesNames}
-        onClose={() => setModalOpen(false)}
-        onSave={handleSaveTargets}
+        showSalesTargets={true}
+        onClose={() => setFilterOpen(false)}
+        onApply={handleApplyFilter}
       />
     </div>
   );
