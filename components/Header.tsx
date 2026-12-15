@@ -16,6 +16,9 @@ interface HeaderProps {
   onCapture: () => void;
   isCapturing: boolean;
   copied?: boolean;
+  onCaptureLandscape?: () => void;
+  isCapturingLandscape?: boolean;
+  copiedLandscape?: boolean;
   variant?: "brand" | "apple";
 }
 
@@ -29,6 +32,9 @@ export default function Header({
   onCapture,
   isCapturing,
   copied = false,
+  onCaptureLandscape,
+  isCapturingLandscape = false,
+  copiedLandscape = false,
   variant = "brand",
 }: HeaderProps) {
   const periodLabel = formatDateRangeLabel(dateRange);
@@ -107,7 +113,7 @@ export default function Header({
             type="button"
             className="btn btn-copy"
             onClick={onCapture}
-            disabled={isCapturing}
+            disabled={isCapturing || isCapturingLandscape}
           >
             {copied ? (
               <svg
@@ -141,6 +147,52 @@ export default function Header({
             )}
             {isCapturing ? "Copying…" : copied ? "Copied" : "Copy"}
           </button>
+
+          {onCaptureLandscape && (
+            <button
+              type="button"
+              className="btn btn-copy-landscape"
+              onClick={onCaptureLandscape}
+              disabled={isCapturing || isCapturingLandscape}
+            >
+              {copiedLandscape ? (
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <polyline points="20 6 9 17 4 12" />
+                </svg>
+              ) : (
+                <svg
+                  width="15"
+                  height="15"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <rect x="2" y="4" width="20" height="14" rx="2" />
+                  <line x1="8" y1="21" x2="16" y2="21" />
+                  <line x1="12" y1="18" x2="12" y2="21" />
+                </svg>
+              )}
+              {isCapturingLandscape
+                ? "Copying…"
+                : copiedLandscape
+                  ? "Copied"
+                  : "Copy Landscape"}
+            </button>
+          )}
         </div>
       </div>
     </header>

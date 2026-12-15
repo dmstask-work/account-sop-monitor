@@ -1500,6 +1500,122 @@ tr:last-child td {
   gap: 16px !important;
 }
 
+/* ── Landscape / Full HD 1920×1080 3-Column Export Mode (Report BMI) ── */
+.is-exporting-landscape .bmi-page {
+  width: 1920px !important;
+  max-width: 1920px !important;
+  min-height: 1080px !important;
+  margin: 0 !important;
+  background: #eef3f8 !important;
+}
+
+.is-exporting-landscape .bmi-page .container {
+  max-width: 1920px !important;
+  padding-left: 28px !important;
+  padding-right: 28px !important;
+}
+
+.is-exporting-landscape .bmi-main {
+  display: grid !important;
+  grid-template-columns: 420px 1fr 520px !important;
+  align-items: start !important;
+  gap: 20px !important;
+  padding-top: 22px !important;
+  padding-bottom: 28px !important;
+}
+
+/* Section 1 (Left): Actual Revenue + Pillars + Progress & Remaining */
+.is-exporting-landscape .bmi-summary {
+  grid-column: 1 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 16px !important;
+}
+
+.is-exporting-landscape .bmi-hero {
+  gap: 18px !important;
+}
+
+.is-exporting-landscape .bmi-hero-value {
+  font-size: 2.55rem !important;
+}
+
+.is-exporting-landscape .bmi-pillars {
+  grid-template-columns: 1fr !important;
+  gap: 10px !important;
+}
+
+.is-exporting-landscape .bmi-pillar {
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  padding: 11px 14px !important;
+}
+
+.is-exporting-landscape .bmi-pillar-label {
+  font-size: 0.92rem !important;
+}
+
+.is-exporting-landscape .bmi-pillar-val {
+  font-size: 1.08rem !important;
+}
+
+.is-exporting-landscape .bmi-side-stack {
+  display: grid !important;
+  grid-template-rows: auto !important;
+  grid-template-columns: 1fr 1fr !important;
+  gap: 14px !important;
+}
+
+.is-exporting-landscape .bmi-metric-card {
+  padding: 18px !important;
+}
+
+.is-exporting-landscape .bmi-metric-value {
+  font-size: 2rem !important;
+}
+
+.is-exporting-landscape .bmi-metric-sub {
+  font-size: 0.82rem !important;
+}
+
+/* Section 2 (Center): TA Overall */
+.is-exporting-landscape .bmi-card-ta {
+  grid-column: 2 !important;
+}
+
+/* Section 3 (Right): Partnership & Event + Non TA */
+.is-exporting-landscape .bmi-bottom-grid {
+  grid-column: 3 !important;
+  grid-template-columns: 1fr !important;
+  gap: 18px !important;
+}
+
+.is-exporting-landscape .bmi-section-card h2 {
+  font-size: 1.35rem !important;
+}
+
+.is-exporting-landscape .bmi-chip-label {
+  font-size: 0.78rem !important;
+}
+
+.is-exporting-landscape .bmi-chip-val {
+  font-size: 1.05rem !important;
+}
+
+.is-exporting-landscape .bmi-table {
+  font-size: 0.96rem !important;
+}
+
+.is-exporting-landscape .bmi-table th {
+  font-size: 0.8rem !important;
+  padding: 9px 12px !important;
+}
+
+.is-exporting-landscape .bmi-table td {
+  padding: 8.5px 12px !important;
+}
+
 /* Responsive for Report BMI & Modal */
 @media (max-width: 960px) {
   .bmi-summary {

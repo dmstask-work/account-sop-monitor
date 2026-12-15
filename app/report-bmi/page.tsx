@@ -32,6 +32,8 @@ export default function ReportBmiPage() {
   const [filterOpen, setFilterOpen] = useState(false);
   const [isCapturing, setIsCapturing] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [isCapturingLandscape, setIsCapturingLandscape] = useState(false);
+  const [copiedLandscape, setCopiedLandscape] = useState(false);
   const reportRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -78,24 +80,41 @@ export default function ReportBmiPage() {
     []
   );
 
-  const handleCapture = useCallback(async () => {
+  const captureReport = useCallback(async (mode: "default" | "landscape") => {
     const node = reportRef.current;
     if (!node) return;
-    setIsCapturing(true);
-    setCopied(false);
+    const isLandscape = mode === "landscape";
+
+    if (isLandscape) {
+      setIsCapturingLandscape(true);
+      setCopiedLandscape(false);
+    } else {
+      setIsCapturing(true);
+      setCopied(false);
+    }
+
     document.body.classList.add("is-exporting");
+    if (isLandscape) {
+      document.body.classList.add("is-exporting-landscape");
+    }
+
     try {
-      // Wait one paint frame so export layout (960px, hidden zero rows) settles
+      // Wait two paint frames so export layout settles
       await new Promise<void>((resolve) =>
         requestAnimationFrame(() => requestAnimationFrame(() => resolve()))
       );
 
+      const exportWidth = isLandscape ? 1920 : node.scrollWidth;
+      const exportHeight = isLandscape
+        ? Math.max(1080, node.scrollHeight)
+        : node.scrollHeight;
+
       const exportOptions = {
-        pixelRatio: 2.5,
+        pixelRatio: isLandscape ? 2 : 2.5,
         backgroundColor: "#eef3f8",
         cacheBust: true,
-        width: node.scrollWidth,
-        height: node.scrollHeight,
+        width: exportWidth,
+        height: exportHeight,
         style: {
           margin: "0",
           transform: "none",
@@ -108,17 +127,26 @@ export default function ReportBmiPage() {
       await navigator.clipboard.write([
         new ClipboardItem({ "image/png": blob }),
       ]);
-      setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      if (isLandscape) {
+        setCopiedLandscape(true);
+        window.setTimeout(() => setCopiedLandscape(false), 2000);
+      } else {
+        setCopied(true);
+        window.setTimeout(() => setCopied(false), 2000);
+      }
     } catch (err) {
       console.error("Copy failed:", err);
       try {
+        const exportWidth = isLandscape ? 1920 : node.scrollWidth;
+        const exportHeight = isLandscape
+          ? Math.max(1080, node.scrollHeight)
+          : node.scrollHeight;
         const dataUrl = await toBlob(node, {
-          pixelRatio: 2.5,
+          pixelRatio: isLandscape ? 2 : 2.5,
           backgroundColor: "#eef3f8",
           cacheBust: true,
-          width: node.scrollWidth,
-          height: node.scrollHeight,
+          width: exportWidth,
+          height: exportHeight,
           style: {
             margin: "0",
             transform: "none",
@@ -126,7 +154,7 @@ export default function ReportBmiPage() {
         });
         if (dataUrl) {
           const link = document.createElement("a");
-          link.download = `report-bmi-${new Date()
+          link.download = `report-bmi${isLandscape ? "-landscape" : ""}-${new Date()
             .toISOString()
             .slice(0, 10)}.png`;
           link.href = URL.createObjectURL(dataUrl);
@@ -137,10 +165,24 @@ export default function ReportBmiPage() {
         // ignore fallback failure
       }
     } finally {
-      document.body.classList.remove("is-exporting");
-      setIsCapturing(false);
+      document.body.classList.remove("is-exporting", "is-exporting-landscape");
+      if (isLandscape) {
+        setIsCapturingLandscape(false);
+      } else {
+        setIsCapturing(false);
+      }
     }
   }, []);
+
+  const handleCapture = useCallback(
+    () => captureReport("default"),
+    [captureReport]
+  );
+
+  const handleCaptureLandscape = useCallback(
+    () => captureReport("landscape"),
+    [captureReport]
+  );
 
   return (
     <div className="page bmi-page" ref={reportRef}>
@@ -154,6 +196,9 @@ export default function ReportBmiPage() {
         onCapture={handleCapture}
         isCapturing={isCapturing}
         copied={copied}
+        onCaptureLandscape={handleCaptureLandscape}
+        isCapturingLandscape={isCapturingLandscape}
+        copiedLandscape={copiedLandscape}
         variant="brand"
       />
 

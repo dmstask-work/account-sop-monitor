@@ -26,3 +26,5 @@ next-env.d.ts
 
 /.hallmark
 /graphify-out
+/.agents
+skills-lock.json
