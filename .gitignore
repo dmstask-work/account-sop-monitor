@@ -19,6 +19,7 @@ yarn-error.log*
 
 # env files
 .env*.local
+.env.example
 
 # typescript
 *.tsbuildinfo
@@ -28,3 +29,5 @@ next-env.d.ts
 /graphify-out
 /.agents
 skills-lock.json
+
+/docs

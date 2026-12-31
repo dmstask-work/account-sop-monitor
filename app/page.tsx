@@ -146,8 +146,7 @@ export default function DashboardPage() {
         title="Sales Performance Report"
         subtitle="PT Bhakti Manusia Indonesia"
         dateRange={dateRange}
-        navHref="/report-bmi"
-        navLabel="Report BMI"
+        activeTab="sales"
         onOpenFilter={() => setFilterOpen(true)}
         onCapture={handleCapture}
         isCapturing={isCapturing}

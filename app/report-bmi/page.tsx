@@ -190,8 +190,7 @@ export default function ReportBmiPage() {
         title="Report BMI"
         subtitle="PT Bhakti Manusia Indonesia"
         dateRange={dateRange}
-        navHref="/"
-        navLabel="Sales Report"
+        activeTab="bmi"
         onOpenFilter={() => setFilterOpen(true)}
         onCapture={handleCapture}
         isCapturing={isCapturing}

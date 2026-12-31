@@ -6,12 +6,14 @@ import sopLogo from "@/assets/combine.jpeg";
 import { formatDateRangeLabel } from "@/lib/dashboardConfig";
 import type { DateRange } from "@/lib/types";
 
+export type HeaderTab = "sales" | "bmi" | "daily";
+
 interface HeaderProps {
   title?: string;
   subtitle?: string;
-  dateRange: DateRange | null;
-  navHref: string;
-  navLabel: string;
+  dateRange?: DateRange | null;
+  periodOverride?: string;
+  activeTab?: HeaderTab;
   onOpenFilter: () => void;
   onCapture: () => void;
   isCapturing: boolean;
@@ -22,12 +24,18 @@ interface HeaderProps {
   variant?: "brand" | "apple";
 }
 
+const NAV_ITEMS: Array<{ id: HeaderTab; href: string; label: string }> = [
+  { id: "sales", href: "/", label: "Sales Report" },
+  { id: "bmi", href: "/report-bmi", label: "Report BMI" },
+  { id: "daily", href: "/daily-report", label: "Daily Report" },
+];
+
 export default function Header({
   title = "Sales Performance Report",
   subtitle = "PT Bhakti Manusia Indonesia",
-  dateRange,
-  navHref,
-  navLabel,
+  dateRange = null,
+  periodOverride,
+  activeTab = "sales",
   onOpenFilter,
   onCapture,
   isCapturing,
@@ -37,7 +45,7 @@ export default function Header({
   copiedLandscape = false,
   variant = "brand",
 }: HeaderProps) {
-  const periodLabel = formatDateRangeLabel(dateRange);
+  const periodLabel = periodOverride ?? formatDateRangeLabel(dateRange);
 
   return (
     <header className={`header ${variant === "apple" ? "header-apple" : ""}`}>
@@ -60,30 +68,23 @@ export default function Header({
           </div>
         </div>
 
-        {/* Right: compact period pill (export-safe), nav button, filter modal trigger, copy */}
+        {/* Right: export-only period text, 3-view nav, filter trigger, copy actions */}
         <div className="header-right">
-          {/* Export-only plain-text date range */}
           <span className="date-range-text">{periodLabel}</span>
 
-          <Link href={navHref} className="btn btn-nav">
-            <svg
-              width="15"
-              height="15"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              aria-hidden="true"
-            >
-              <rect x="3" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="3" width="7" height="7" rx="1" />
-              <rect x="14" y="14" width="7" height="7" rx="1" />
-              <rect x="3" y="14" width="7" height="7" rx="1" />
-            </svg>
-            {navLabel}
-          </Link>
+          <nav className="header-nav-group" aria-label="Menu laporan">
+            {NAV_ITEMS.map((item) => (
+              <Link
+                key={item.id}
+                href={item.href}
+                className={`header-nav-pill ${
+                  activeTab === item.id ? "is-active" : ""
+                }`}
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
 
           <button
             type="button"

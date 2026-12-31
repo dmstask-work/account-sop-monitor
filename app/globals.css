@@ -691,6 +691,7 @@ tr:last-child td {
 .is-exporting .footer,
 .is-exporting .header-sub,
 .is-exporting .header .btn,
+.is-exporting .header-nav-group,
 .is-exporting .date-range .field,
 .is-exporting .date-range .date-range-sep,
 .is-exporting .stat-hint,
@@ -1614,6 +1615,431 @@ tr:last-child td {
 
 .is-exporting-landscape .bmi-table td {
   padding: 8.5px 12px !important;
+}
+
+/* ── 3-Tab Header Segmented Navigation (Apple Style) ────────── */
+.header-nav-group {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.16);
+  gap: 2px;
+}
+
+.header-nav-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.88);
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 140ms ease-out, color 140ms ease-out, transform 100ms ease-out;
+}
+
+.header-nav-pill:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.header-nav-pill:active {
+  transform: scale(0.97);
+}
+
+.header-nav-pill.is-active {
+  background: #ffffff;
+  color: #1572a1;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+/* ── Daily Report View (Apple Design) ───────────────────────── */
+.daily-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.daily-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.daily-kpi-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 20px 22px;
+}
+
+.daily-kpi-date {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+  color: #0f172a;
+}
+
+.daily-kpi-value {
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 2.2vw, 1.95rem);
+  font-weight: 700;
+  letter-spacing: -0.024em;
+  line-height: 1.08;
+  color: #0f172a;
+  font-optical-sizing: auto;
+}
+
+.daily-kpi-sub {
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #64748b;
+}
+
+.daily-unit-tag {
+  font-size: 0.76rem;
+  font-weight: 500;
+  color: #64748b;
+  padding: 2px 9px;
+  border-radius: 9999px;
+  background: #f1f5f9;
+}
+
+.daily-chip-ta {
+  background: #ecfdf5 !important;
+}
+
+.daily-chip-pe {
+  background: #eff6ff !important;
+}
+
+.daily-chip-gdc {
+  background: #fffbeb !important;
+}
+
+.daily-chip-neutral {
+  background: #f1f5f9 !important;
+}
+
+.daily-table th {
+  font-size: 0.72rem;
+  padding: 9px 12px;
+}
+
+.daily-table td {
+  padding: 9.5px 12px;
+}
+
+.daily-group-blue {
+  color: #1572a1 !important;
+  background: #f1f5f9 !important;
+}
+
+.daily-group-green {
+  color: #15803d !important;
+  background: #f1f5f9 !important;
+}
+
+.daily-group-amber {
+  color: #b45309 !important;
+  background: #f1f5f9 !important;
+}
+
+.daily-cell-name {
+  font-weight: 600;
+  color: #0f172a;
+  white-space: nowrap;
+}
+
+.daily-th-target {
+  background: #fef9c3 !important;
+  color: #854d0e !important;
+}
+
+.daily-cell-target {
+  background: #fefce8 !important;
+  color: #0f172a !important;
+  font-weight: 700;
+}
+
+.bmi-total-row .daily-cell-target {
+  background: #fef08a !important;
+  color: #0f172a !important;
+}
+
+.daily-cell-hit {
+  background: #dcfce7 !important;
+  color: #166534 !important;
+  font-weight: 700;
+}
+
+.daily-cell-mid {
+  background: #fef9c3 !important;
+  color: #854d0e !important;
+  font-weight: 700;
+}
+
+.daily-cell-low {
+  background: #fee2e2 !important;
+  color: #991b1b !important;
+  font-weight: 700;
+}
+
+.daily-neg {
+  color: #dc2626 !important;
+  font-weight: 600;
+}
+
+.daily-pos {
+  color: #15803d !important;
+  font-weight: 600;
+}
+
+/* Daily Filter Modal — Apple 3-Tab Segmented Sheet */
+.modal-daily-clean {
+  max-width: 540px;
+}
+
+.daily-modal-tabs-wrap {
+  padding: 12px 24px 0;
+}
+
+.daily-modal-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 3px;
+  border-radius: 12px;
+  background: #e2e8f0;
+  gap: 3px;
+}
+
+.daily-tab-btn {
+  border: none;
+  background: transparent;
+  color: #475569;
+  font-size: 0.84rem;
+  font-weight: 600;
+  padding: 8px 10px;
+  border-radius: 9px;
+  transition: background 140ms ease-out, color 140ms ease-out, box-shadow 140ms ease-out, transform 100ms ease-out;
+}
+
+.daily-tab-btn:active {
+  transform: scale(0.97);
+}
+
+.daily-tab-btn.is-active {
+  background: #ffffff;
+  color: #0f172a;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.12), 0 0.5px 1px rgba(15, 23, 42, 0.08);
+}
+
+.daily-modal-body {
+  padding-top: 18px;
+}
+
+.daily-working-summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #f1f5f9;
+}
+
+.daily-working-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.daily-ws-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #64748b;
+}
+
+.daily-ws-val {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.daily-sync-note {
+  font-size: 0.76rem;
+  color: #64748b;
+  margin-top: 2px;
+}
+
+.daily-inline-list {
+  display: flex;
+  flex-direction: column;
+  border-radius: 14px;
+  background: #f8fafc;
+  padding: 4px 14px;
+}
+
+.daily-inline-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.daily-inline-row:last-child {
+  border-bottom: none;
+}
+
+.daily-inline-row-sep {
+  border-top: 1.5px solid #cbd5e1;
+  margin-top: 2px;
+}
+
+.daily-inline-row label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+.daily-rp-input {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  padding: 5px 10px;
+  width: 175px;
+  transition: border-color 120ms ease-out;
+}
+
+.daily-rp-input:focus-within {
+  border-color: #1572a1;
+}
+
+.daily-rp-input span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #64748b;
+  flex-shrink: 0;
+}
+
+.daily-rp-input input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  text-align: right;
+  font-family: var(--font-body);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #0f172a;
+  padding: 0;
+}
+
+.daily-qty-input {
+  width: 110px;
+}
+
+.daily-target-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.daily-group-caption {
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.045em;
+  color: #475569;
+  padding-left: 2px;
+}
+
+/* Daily Report Export Modes (Compact & Full HD 1920x1080 Landscape) */
+.is-exporting .daily-page {
+  width: 1180px !important;
+  max-width: 1180px !important;
+  min-height: auto !important;
+  margin: 0 !important;
+}
+
+.is-exporting .daily-page .container {
+  max-width: 1180px !important;
+}
+
+.is-exporting-landscape .daily-page {
+  width: 1920px !important;
+  max-width: 1920px !important;
+  min-height: 1080px !important;
+  margin: 0 !important;
+}
+
+.is-exporting-landscape .daily-page .container {
+  max-width: 1920px !important;
+  padding-left: 32px !important;
+  padding-right: 32px !important;
+}
+
+.is-exporting-landscape .daily-main {
+  display: flex !important;
+  flex-direction: column !important;
+  gap: 18px !important;
+  padding-top: 20px !important;
+  padding-bottom: 24px !important;
+}
+
+.is-exporting-landscape .daily-stack {
+  gap: 18px !important;
+}
+
+.is-exporting-landscape .daily-kpi-card {
+  padding: 16px 20px !important;
+}
+
+.is-exporting-landscape .daily-kpi-value {
+  font-size: 2.1rem !important;
+}
+
+.is-exporting-landscape .daily-kpi-date {
+  font-size: 1.55rem !important;
+}
+
+.is-exporting-landscape .daily-table {
+  font-size: 1.02rem !important;
+}
+
+.is-exporting-landscape .daily-table th {
+  font-size: 0.84rem !important;
+  padding: 10px 14px !important;
+}
+
+.is-exporting-landscape .daily-table td {
+  padding: 10px 14px !important;
+}
+
+@media (max-width: 1024px) {
+  .daily-summary-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .daily-summary-grid,
+  .daily-modal-inputs {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Responsive for Report BMI & Modal */
